@@ -1,0 +1,728 @@
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mnew file mode 100644[m
+[1mindex 0000000..26a3bbe[m
+[1m--- /dev/null[m
+[1m+++ b/.gitignore[m
+[36m@@ -0,0 +1,51 @@[m
+[32m+[m
+[32m+[m[32m# Terraform working directory[m
+[32m+[m[32m.terraform/[m
+[32m+[m
+[32m+[m[32m# Terraform state files[m
+[32m+[m[32m*.tfstate[m
+[32m+[m[32m*.tfstate.*[m
+[32m+[m
+[32m+[m[32m# Terraform execution plans[m
+[32m+[m[32m*.tfplan[m
+[32m+[m[32mtfplan[m
+[32m+[m
+[32m+[m[32m# Backup files[m
+[32m+[m[32m*.bak[m
+[32m+[m[32m*.backup[m
+[32m+[m
+[32m+[m[32m# Crash logs[m
+[32m+[m[32mcrash.log[m
+[32m+[m[32mcrash.*.log[m
+[32m+[m
+[32m+[m[32m# Sensitive variable files[m
+[32m+[m[32m*.tfvars[m
+[32m+[m[32m*.tfvars.json[m
+[32m+[m
+[32m+[m[32m# Allow non-sensitive environment configurations[m
+[32m+[m[32m!environments/dev.tfvars[m
+[32m+[m[32m!environments/staging.tfvars[m
+[32m+[m[32m!environments/prod.tfvars[m
+[32m+[m
+[32m+[m[32m# Override files[m
+[32m+[m[32moverride.tf[m
+[32m+[m[32moverride.tf.json[m
+[32m+[m[32m*_override.tf[m
+[32m+[m[32m*_override.tf.json[m
+[32m+[m
+[32m+[m[32m# Credentials and secrets[m
+[32m+[m[32m.env[m
+[32m+[m[32m.env.*[m
+[32m+[m[32m*.pem[m
+[32m+[m[32m*.key[m
+[32m+[m[32mcredentials[m
+[32m+[m[32m.terraformrc[m
+[32m+[m[32mterraform.rc[m
+[32m+[m
+[32m+[m[32m# Editor settings[m
+[32m+[m[32m.vscode/[m
+[32m+[m[32m.idea/[m
+[32m+[m
+[32m+[m[32m# Operating system files[m
+[32m+[m[32m.DS_Store[m
+[32m+[m[32mThumbs.db[m
+[1mdiff --git a/.terraform.lock.hcl b/.terraform.lock.hcl[m
+[1mnew file mode 100644[m
+[1mindex 0000000..17aad4b[m
+[1m--- /dev/null[m
+[1m+++ b/.terraform.lock.hcl[m
+[36m@@ -0,0 +1,26 @@[m
+[32m+[m[32m# This file is maintained automatically by "terraform init".[m
+[32m+[m[32m# Manual edits may be lost in future updates.[m
+[32m+[m
+[32m+[m[32mprovider "registry.terraform.io/hashicorp/aws" {[m
+[32m+[m[32m  version     = "6.75.0"[m
+[32m+[m[32m  constraints = "~> 6.0"[m
+[32m+[m[32m  hashes = [[m
+[32m+[m[32m    "h1:7+ATPslDokcZiYHJo2aRjb0y3TVIU0isGXuPGhIEUXg=",[m
+[32m+[m[32m    "zh:116da9e475b3ea531f3bece1554acd8cd0ef3818df67101306be80873d835d7e",[m
+[32m+[m[32m    "zh:1225d42b18586a681f8d87f0c2e5ec20c3af2c2baf6be0460ad8a01dab333563",[m
+[32m+[m[32m    "zh:197b01e9da2f81f324edbd646af4dbeae870979922c5c17cd3fc97df49874992",[m
+[32m+[m[32m    "zh:23fccde16dbcb673c73e71cae690772e81b7a34ec89a2e427366538ec6393ccf",[m
+[32m+[m[32m    "zh:293b633822e6340a9b2678d9961f403cd3600351632c9fe6f39d19bc81fc38a2",[m
+[32m+[m[32m    "zh:2f54b992518910b8962500bcd4196b6a9f256783d91d195502ce70b9ae6ced0f",[m
+[32m+[m[32m    "zh:482a3f31e881b31b4190b767a21b06e8293c8fe2708b282fff85cf2f33e14d50",[m
+[32m+[m[32m    "zh:6b59582cebdf72fbd59bb5d857c2e6c9e1621d3e6aac0ebd74ec86616de80c6a",[m
+[32m+[m[32m    "zh:7100089740b0a539a15965ebc8d842015f8b0f6de07ed189c4ca3b072e2704c7",[m
+[32m+[m[32m    "zh:750df1446e107e98e55800122664e3a717f6201acd37412dc1277d5740c14e3b",[m
+[32m+[m[32m    "zh:7d7ba6023139038127d26b8d3b89073875680574f27c1d7fac8420d2fc852838",[m
+[32m+[m[32m    "zh:8e221634ea257cef779d7d940f53dc1b28f48f1c9acda50e3e239221be4c723c",[m
+[32m+[m[32m    "zh:928abd221fddebbe04b4a0f7ac65649b67cd56c4a4a49f941aa79103612f53a1",[m
+[32m+[m[32m    "zh:9b12af85486a96aedd8d7984b0ff811a4b42e3d88dad1a3fb4c0b580d04fa425",[m
+[32m+[m[32m    "zh:cadfef0807b9c6aa9705ce3c1a6a9bd1e65ec914b6fca0caab2e9d938ce85378",[m
+[32m+[m[32m    "zh:fc6a2e8046c8a9abdd215f34be3cb6269d9d6d0996d9783fd6b9ac185303a96b",[m
+[32m+[m[32m  ][m
+[32m+[m[32m}[m
+[1mdiff --git a/backend.tf b/backend.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..cc76515[m
+[1m--- /dev/null[m
+[1m+++ b/backend.tf[m
+[36m@@ -0,0 +1,10 @@[m
+[32m+[m
+[32m+[m[32mterraform {[m
+[32m+[m[32m  backend "s3" {[m
+[32m+[m[32m    bucket       = "sathya-terraform-state-20261206"[m
+[32m+[m[32m    key          = "dev/terraform.tfstate"[m
+[32m+[m[32m    region       = "ap-south-1"[m
+[32m+[m[32m    encrypt      = true[m
+[32m+[m[32m    use_lockfile = true[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[1mdiff --git a/backends/dev.hcl b/backends/dev.hcl[m
+[1mnew file mode 100644[m
+[1mindex 0000000..2319447[m
+[1m--- /dev/null[m
+[1m+++ b/backends/dev.hcl[m
+[36m@@ -0,0 +1,6 @@[m
+[32m+[m
+[32m+[m[32mbucket       = "sathya-terraform-state-20261206"[m
+[32m+[m[32mkey          = "dev/terraform.tfstate"[m
+[32m+[m[32mregion       = "ap-south-1"[m
+[32m+[m[32mencrypt      = true[m
+[32m+[m[32muse_lockfile = true[m
+[1mdiff --git a/backends/staging.hcl b/backends/staging.hcl[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e69de29[m
+[1mdiff --git a/environments/dev.tfvars b/environments/dev.tfvars[m
+[1mnew file mode 100644[m
+[1mindex 0000000..8530790[m
+[1m--- /dev/null[m
+[1m+++ b/environments/dev.tfvars[m
+[36m@@ -0,0 +1,21 @@[m
+[32m+[m
+[32m+[m[32maws_region   = "ap-south-1"[m
+[32m+[m[32mproject_name = "aws-terraform-infrastructure"[m
+[32m+[m[32menvironment  = "dev"[m
+[32m+[m
+[32m+[m[32mvpc_cidr = "10.0.0.0/16"[m
+[32m+[m
+[32m+[m[32mpublic_subnet_cidrs = [[m
+[32m+[m[32m  "10.0.1.0/24",[m
+[32m+[m[32m  "10.0.2.0/24"[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32mprivate_subnet_cidrs = [[m
+[32m+[m[32m  "10.0.3.0/24",[m
+[32m+[m[32m  "10.0.4.0/24"[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32mavailability_zones = [[m
+[32m+[m[32m  "ap-south-1a",[m
+[32m+[m[32m  "ap-south-1b"[m
+[32m+[m[32m][m
+[1mdiff --git a/environments/prod.tfvars b/environments/prod.tfvars[m
+[1mnew file mode 100644[m
+[1mindex 0000000..c9faf7f[m
+[1m--- /dev/null[m
+[1m+++ b/environments/prod.tfvars[m
+[36m@@ -0,0 +1,21 @@[m
+[32m+[m
+[32m+[m[32maws_region   = "ap-south-1"[m
+[32m+[m[32mproject_name = "aws-terraform-infrastructure"[m
+[32m+[m[32menvironment  = "prod"[m
+[32m+[m
+[32m+[m[32mvpc_cidr = "10.2.0.0/16"[m
+[32m+[m
+[32m+[m[32mpublic_subnet_cidrs = [[m
+[32m+[m[32m  "10.2.1.0/24",[m
+[32m+[m[32m  "10.2.2.0/24"[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32mprivate_subnet_cidrs = [[m
+[32m+[m[32m  "10.2.3.0/24",[m
+[32m+[m[32m  "10.2.4.0/24"[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32mavailability_zones = [[m
+[32m+[m[32m  "ap-south-1a",[m
+[32m+[m[32m  "ap-south-1b"[m
+[32m+[m[32m][m
+[1mdiff --git a/environments/staging.tfvars b/environments/staging.tfvars[m
+[1mnew file mode 100644[m
+[1mindex 0000000..3b508f9[m
+[1m--- /dev/null[m
+[1m+++ b/environments/staging.tfvars[m
+[36m@@ -0,0 +1,21 @@[m
+[32m+[m
+[32m+[m[32maws_region   = "ap-south-1"[m
+[32m+[m[32mproject_name = "aws-terraform-infrastructure"[m
+[32m+[m[32menvironment  = "staging"[m
+[32m+[m
+[32m+[m[32mvpc_cidr = "10.1.0.0/16"[m
+[32m+[m
+[32m+[m[32mpublic_subnet_cidrs = [[m
+[32m+[m[32m  "10.1.1.0/24",[m
+[32m+[m[32m  "10.1.2.0/24"[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32mprivate_subnet_cidrs = [[m
+[32m+[m[32m  "10.1.3.0/24",[m
+[32m+[m[32m  "10.1.4.0/24"[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32mavailability_zones = [[m
+[32m+[m[32m  "ap-south-1a",[m
+[32m+[m[32m  "ap-south-1b"[m
+[32m+[m[32m][m
+[1mdiff --git a/main.tf b/main.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..b443740[m
+[1m--- /dev/null[m
+[1m+++ b/main.tf[m
+[36m@@ -0,0 +1,20 @@[m
+[32m+[m
+[32m+[m[32m# Networking Module[m
+[32m+[m[32mmodule "networking" {[m
+[32m+[m[32m  source = "./modules/networking"[m
+[32m+[m
+[32m+[m[32m  project_name         = var.project_name[m
+[32m+[m[32m  environment          = var.environment[m
+[32m+[m[32m  vpc_cidr             = var.vpc_cidr[m
+[32m+[m[32m  public_subnet_cidrs  = var.public_subnet_cidrs[m
+[32m+[m[32m  private_subnet_cidrs = var.private_subnet_cidrs[m
+[32m+[m[32m  availability_zones   = var.availability_zones[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Security Module[m
+[32m+[m[32mmodule "security" {[m
+[32m+[m[32m  source = "./modules/security"[m
+[32m+[m
+[32m+[m[32m  vpc_id      = module.networking.vpc_id[m
+[32m+[m[32m  environment = var.environment[m
+[32m+[m[32m}[m
+[1mdiff --git a/modules/moved.tf b/modules/moved.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e69de29[m
+[1mdiff --git a/modules/networking/main.tf b/modules/networking/main.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..caaf87d[m
+[1m--- /dev/null[m
+[1m+++ b/modules/networking/main.tf[m
+[36m@@ -0,0 +1,118 @@[m
+[32m+[m
+[32m+[m[32m# VPC[m
+[32m+[m[32mresource "aws_vpc" "main" {[m
+[32m+[m[32m  cidr_block           = var.vpc_cidr[m
+[32m+[m[32m  enable_dns_support   = true[m
+[32m+[m[32m  enable_dns_hostnames = true[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name        = "terraform-vpc"[m
+[32m+[m[32m    Environment = var.environment[m
+[32m+[m[32m    Project     = var.project_name[m
+[32m+[m[32m    ManagedBy   = "Terraform"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Subnet 1[m
+[32m+[m[32mresource "aws_subnet" "public_1" {[m
+[32m+[m[32m  vpc_id                  = aws_vpc.main.id[m
+[32m+[m[32m  cidr_block              = var.public_subnet_cidrs[0][m
+[32m+[m[32m  availability_zone       = var.availability_zones[0][m
+[32m+[m[32m  map_public_ip_on_launch = false[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name = "terraform-public-subnet-1"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Subnet 2[m
+[32m+[m[32mresource "aws_subnet" "public_2" {[m
+[32m+[m[32m  vpc_id                  = aws_vpc.main.id[m
+[32m+[m[32m  cidr_block              = var.public_subnet_cidrs[1][m
+[32m+[m[32m  availability_zone       = var.availability_zones[1][m
+[32m+[m[32m  map_public_ip_on_launch = false[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name = "terraform-public-subnet-2"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Subnet 1[m
+[32m+[m[32mresource "aws_subnet" "private_1" {[m
+[32m+[m[32m  vpc_id                  = aws_vpc.main.id[m
+[32m+[m[32m  cidr_block              = var.private_subnet_cidrs[0][m
+[32m+[m[32m  availability_zone       = var.availability_zones[0][m
+[32m+[m[32m  map_public_ip_on_launch = false[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name = "terraform-private-subnet-1"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Subnet 2[m
+[32m+[m[32mresource "aws_subnet" "private_2" {[m
+[32m+[m[32m  vpc_id                  = aws_vpc.main.id[m
+[32m+[m[32m  cidr_block              = var.private_subnet_cidrs[1][m
+[32m+[m[32m  availability_zone       = var.availability_zones[1][m
+[32m+[m[32m  map_public_ip_on_launch = false[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name = "terraform-private-subnet-2"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Internet Gateway[m
+[32m+[m[32mresource "aws_internet_gateway" "main" {[m
+[32m+[m[32m  vpc_id = aws_vpc.main.id[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name = "terraform-igw"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Route Table[m
+[32m+[m[32mresource "aws_route_table" "public" {[m
+[32m+[m[32m  vpc_id = aws_vpc.main.id[m
+[32m+[m
+[32m+[m[32m  route {[m
+[32m+[m[32m    cidr_block = "0.0.0.0/0"[m
+[32m+[m[32m    gateway_id = aws_internet_gateway.main.id[m
+[32m+[m[32m  }[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name = "terraform-public-rt"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Route Table[m
+[32m+[m[32mresource "aws_route_table" "private" {[m
+[32m+[m[32m  vpc_id = aws_vpc.main.id[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name = "terraform-private-rt"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Subnet 1 Association[m
+[32m+[m[32mresource "aws_route_table_association" "public_1" {[m
+[32m+[m[32m  subnet_id      = aws_subnet.public_1.id[m
+[32m+[m[32m  route_table_id = aws_route_table.public.id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Subnet 2 Association[m
+[32m+[m[32mresource "aws_route_table_association" "public_2" {[m
+[32m+[m[32m  subnet_id      = aws_subnet.public_2.id[m
+[32m+[m[32m  route_table_id = aws_route_table.public.id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Subnet 1 Association[m
+[32m+[m[32mresource "aws_route_table_association" "private_1" {[m
+[32m+[m[32m  subnet_id      = aws_subnet.private_1.id[m
+[32m+[m[32m  route_table_id = aws_route_table.private.id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Subnet 2 Association[m
+[32m+[m[32mresource "aws_route_table_association" "private_2" {[m
+[32m+[m[32m  subnet_id      = aws_subnet.private_2.id[m
+[32m+[m[32m  route_table_id = aws_route_table.private.id[m
+[32m+[m[32m}[m
+[1mdiff --git a/modules/networking/outputs.tf b/modules/networking/outputs.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..9269c25[m
+[1m--- /dev/null[m
+[1m+++ b/modules/networking/outputs.tf[m
+[36m@@ -0,0 +1,41 @@[m
+[32m+[m
+[32m+[m[32moutput "vpc_id" {[m
+[32m+[m[32m  description = "ID of the created VPC"[m
+[32m+[m[32m  value       = aws_vpc.main.id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "vpc_cidr" {[m
+[32m+[m[32m  description = "CIDR block of the VPC"[m
+[32m+[m[32m  value       = aws_vpc.main.cidr_block[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "public_subnet_ids" {[m
+[32m+[m[32m  description = "IDs of public subnets"[m
+[32m+[m[32m  value = [[m
+[32m+[m[32m    aws_subnet.public_1.id,[m
+[32m+[m[32m    aws_subnet.public_2.id[m
+[32m+[m[32m  ][m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "private_subnet_ids" {[m
+[32m+[m[32m  description = "IDs of private subnets"[m
+[32m+[m[32m  value = [[m
+[32m+[m[32m    aws_subnet.private_1.id,[m
+[32m+[m[32m    aws_subnet.private_2.id[m
+[32m+[m[32m  ][m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "internet_gateway_id" {[m
+[32m+[m[32m  description = "Internet Gateway ID"[m
+[32m+[m[32m  value       = aws_internet_gateway.main.id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "public_route_table_id" {[m
+[32m+[m[32m  description = "Public Route Table ID"[m
+[32m+[m[32m  value       = aws_route_table.public.id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "private_route_table_id" {[m
+[32m+[m[32m  description = "Private Route Table ID"[m
+[32m+[m[32m  value       = aws_route_table.private.id[m
+[32m+[m[32m}[m
+[1mdiff --git a/modules/networking/variables.tf b/modules/networking/variables.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..4ed4e8c[m
+[1m--- /dev/null[m
+[1m+++ b/modules/networking/variables.tf[m
+[36m@@ -0,0 +1,30 @@[m
+[32m+[m
+[32m+[m[32mvariable "project_name" {[m
+[32m+[m[32m  description = "Name of the Terraform project"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "environment" {[m
+[32m+[m[32m  description = "Deployment environment"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "vpc_cidr" {[m
+[32m+[m[32m  description = "CIDR block for the VPC"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "public_subnet_cidrs" {[m
+[32m+[m[32m  description = "CIDR blocks for public subnets"[m
+[32m+[m[32m  type        = list(string)[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "private_subnet_cidrs" {[m
+[32m+[m[32m  description = "CIDR blocks for private subnets"[m
+[32m+[m[32m  type        = list(string)[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "availability_zones" {[m
+[32m+[m[32m  description = "Availability Zones for deployment"[m
+[32m+[m[32m  type        = list(string)[m
+[32m+[m[32m}[m
+[1mdiff --git a/modules/security/main.tf b/modules/security/main.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..06545fa[m
+[1m--- /dev/null[m
+[1m+++ b/modules/security/main.tf[m
+[36m@@ -0,0 +1,31 @@[m
+[32m+[m
+[32m+[m[32m# Security Group[m
+[32m+[m[32mresource "aws_security_group" "web" {[m
+[32m+[m[32m  name        = "terraform-web-sg"[m
+[32m+[m[32m  description = "Security group for web servers"[m
+[32m+[m[32m  vpc_id      = var.vpc_id[m
+[32m+[m
+[32m+[m[32m  tags = {[m
+[32m+[m[32m    Name        = "terraform-web-sg"[m
+[32m+[m[32m    Environment = var.environment[m
+[32m+[m[32m    ManagedBy   = "Terraform"[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Inbound HTTP Rule[m
+[32m+[m[32mresource "aws_vpc_security_group_ingress_rule" "http" {[m
+[32m+[m[32m  security_group_id = aws_security_group.web.id[m
+[32m+[m[32m  cidr_ipv4         = "0.0.0.0/0"[m
+[32m+[m[32m  from_port         = 80[m
+[32m+[m[32m  to_port           = 80[m
+[32m+[m[32m  ip_protocol       = "tcp"[m
+[32m+[m[32m  description       = "Allow HTTP traffic"[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Outbound Rule[m
+[32m+[m[32mresource "aws_vpc_security_group_egress_rule" "outbound" {[m
+[32m+[m[32m  security_group_id = aws_security_group.web.id[m
+[32m+[m[32m  cidr_ipv4         = "0.0.0.0/0"[m
+[32m+[m[32m  ip_protocol       = "-1"[m
+[32m+[m[32m  description       = "Allow outbound traffic"[m
+[32m+[m[32m}[m
+[1mdiff --git a/modules/security/outputs.tf b/modules/security/outputs.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..ea60cd1[m
+[1m--- /dev/null[m
+[1m+++ b/modules/security/outputs.tf[m
+[36m@@ -0,0 +1,5 @@[m
+[32m+[m
+[32m+[m[32moutput "security_group_id" {[m
+[32m+[m[32m  description = "ID of the created Security Group"[m
+[32m+[m[32m  value       = aws_security_group.web.id[m
+[32m+[m[32m}[m
+[1mdiff --git a/modules/security/variables.tf b/modules/security/variables.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..c24c3c1[m
+[1m--- /dev/null[m
+[1m+++ b/modules/security/variables.tf[m
+[36m@@ -0,0 +1,10 @@[m
+[32m+[m
+[32m+[m[32mvariable "vpc_id" {[m
+[32m+[m[32m  description = "ID of the VPC for the Security Group"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "environment" {[m
+[32m+[m[32m  description = "Deployment environment"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m}[m
+[1mdiff --git a/moved.tf b/moved.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e7937dd[m
+[1m--- /dev/null[m
+[1m+++ b/moved.tf[m
+[36m@@ -0,0 +1,90 @@[m
+[32m+[m
+[32m+[m[32m# VPC Migration[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_vpc.main[m
+[32m+[m[32m  to   = module.networking.aws_vpc.main[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Subnet 1[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_subnet.public_1[m
+[32m+[m[32m  to   = module.networking.aws_subnet.public_1[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Subnet 2[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_subnet.public_2[m
+[32m+[m[32m  to   = module.networking.aws_subnet.public_2[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Subnet 1[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_subnet.private_1[m
+[32m+[m[32m  to   = module.networking.aws_subnet.private_1[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Subnet 2[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_subnet.private_2[m
+[32m+[m[32m  to   = module.networking.aws_subnet.private_2[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Internet Gateway[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_internet_gateway.main[m
+[32m+[m[32m  to   = module.networking.aws_internet_gateway.main[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Route Table[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_route_table.public[m
+[32m+[m[32m  to   = module.networking.aws_route_table.public[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Route Table[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_route_table.private[m
+[32m+[m[32m  to   = module.networking.aws_route_table.private[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Subnet 1 Association[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_route_table_association.public_1[m
+[32m+[m[32m  to   = module.networking.aws_route_table_association.public_1[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Public Subnet 2 Association[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_route_table_association.public_2[m
+[32m+[m[32m  to   = module.networking.aws_route_table_association.public_2[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Subnet 1 Association[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_route_table_association.private_1[m
+[32m+[m[32m  to   = module.networking.aws_route_table_association.private_1[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Private Subnet 2 Association[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_route_table_association.private_2[m
+[32m+[m[32m  to   = module.networking.aws_route_table_association.private_2[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Security Group[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_security_group.web[m
+[32m+[m[32m  to   = module.security.aws_security_group.web[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Inbound HTTP Rule[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_vpc_security_group_ingress_rule.http[m
+[32m+[m[32m  to   = module.security.aws_vpc_security_group_ingress_rule.http[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m# Outbound Rule[m
+[32m+[m[32mmoved {[m
+[32m+[m[32m  from = aws_vpc_security_group_egress_rule.outbound[m
+[32m+[m[32m  to   = module.security.aws_vpc_security_group_egress_rule.outbound[m
+[32m+[m[32m}[m
+[1mdiff --git a/outputs.tf b/outputs.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..cd668ae[m
+[1m--- /dev/null[m
+[1m+++ b/outputs.tf[m
+[36m@@ -0,0 +1,50 @@[m
+[32m+[m
+[32m+[m[32moutput "aws_region" {[m
+[32m+[m[32m  description = "AWS deployment region"[m
+[32m+[m[32m  value       = var.aws_region[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "environment" {[m
+[32m+[m[32m  description = "Deployment environment"[m
+[32m+[m[32m  value       = var.environment[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "vpc_id" {[m
+[32m+[m[32m  description = "ID of the created VPC"[m
+[32m+[m[32m  value       = module.networking.vpc_id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "vpc_cidr" {[m
+[32m+[m[32m  description = "CIDR block of the VPC"[m
+[32m+[m[32m  value       = module.networking.vpc_cidr[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "public_subnet_ids" {[m
+[32m+[m[32m  description = "IDs of public subnets"[m
+[32m+[m[32m  value       = module.networking.public_subnet_ids[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "private_subnet_ids" {[m
+[32m+[m[32m  description = "IDs of private subnets"[m
+[32m+[m[32m  value       = module.networking.private_subnet_ids[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "internet_gateway_id" {[m
+[32m+[m[32m  description = "Internet Gateway ID"[m
+[32m+[m[32m  value       = module.networking.internet_gateway_id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "public_route_table_id" {[m
+[32m+[m[32m  description = "Public Route Table ID"[m
+[32m+[m[32m  value       = module.networking.public_route_table_id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "private_route_table_id" {[m
+[32m+[m[32m  description = "Private Route Table ID"[m
+[32m+[m[32m  value       = module.networking.private_route_table_id[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32moutput "security_group_id" {[m
+[32m+[m[32m  description = "Web Security Group ID"[m
+[32m+[m[32m  value       = module.security.security_group_id[m
+[32m+[m[32m}[m
+[1mdiff --git a/providers.tf b/providers.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..ff9a69d[m
+[1m--- /dev/null[m
+[1m+++ b/providers.tf[m
+[36m@@ -0,0 +1,4 @@[m
+[32m+[m
+[32m+[m[32mprovider "aws" {[m
+[32m+[m[32m  region = var.aws_region[m
+[32m+[m[32m}[m
+[1mdiff --git a/variables.tf b/variables.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..6edbb0c[m
+[1m--- /dev/null[m
+[1m+++ b/variables.tf[m
+[36m@@ -0,0 +1,42 @@[m
+[32m+[m
+[32m+[m[32mvariable "aws_region" {[m
+[32m+[m[32m  description = "AWS region for infrastructure deployment"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m  default     = "ap-south-1"[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "project_name" {[m
+[32m+[m[32m  description = "Name of the Terraform project"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m  default     = "aws-terraform-infrastructure"[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "environment" {[m
+[32m+[m[32m  description = "Deployment environment"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m  default     = "dev"[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "vpc_cidr" {[m
+[32m+[m[32m  description = "CIDR block for the VPC"[m
+[32m+[m[32m  type        = string[m
+[32m+[m[32m  default     = "10.0.0.0/16"[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "public_subnet_cidrs" {[m
+[32m+[m[32m  description = "CIDR blocks for public subnets"[m
+[32m+[m[32m  type        = list(string)[m
+[32m+[m[32m  default     = ["10.0.1.0/24", "10.0.2.0/24"][m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "private_subnet_cidrs" {[m
+[32m+[m[32m  description = "CIDR blocks for private subnets"[m
+[32m+[m[32m  type        = list(string)[m
+[32m+[m[32m  default     = ["10.0.3.0/24", "10.0.4.0/24"][m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mvariable "availability_zones" {[m
+[32m+[m[32m  description = "Availability Zones for deployment"[m
+[32m+[m[32m  type        = list(string)[m
+[32m+[m[32m  default     = ["ap-south-1a", "ap-south-1b"][m
+[32m+[m[32m}[m
+[1mdiff --git a/versions.tf b/versions.tf[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e58c61a[m
+[1m--- /dev/null[m
+[1m+++ b/versions.tf[m
+[36m@@ -0,0 +1,11 @@[m
+[32m+[m
+[32m+[m[32mterraform {[m
+[32m+[m[32m  required_version = ">= 1.10.0, < 2.0.0"[m
+[32m+[m
+[32m+[m[32m  required_providers {[m
+[32m+[m[32m    aws = {[m
+[32m+[m[32m      source  = "hashicorp/aws"[m
+[32m+[m[32m      version = "~> 6.0"[m
+[32m+[m[32m    }[m
+[32m+[m[32m  }[m
+[32m+[m[32m}[m

@@ -1,0 +1,66 @@
+name: Terraform CD - Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Type DEPLOY-DEV to confirm deployment"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-apply-dev
+  cancel-in-progress: false
+
+jobs:
+  terraform-apply:
+    name: Terraform Apply - Dev
+
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'DEPLOY-DEV'
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    environment: dev
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.2"
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: GitHubActionsTerraformApply
+          retry-max-attempts: 2
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      - name: Initialize Remote Backend
+        run: terraform init -input=false -backend-config=backends/dev.hcl
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -input=false -lock-timeout=60s -var-file=environments/dev.tfvars -out=dev.tfplan
+
+      - name: Terraform Apply
+        run: terraform apply -input=false -lock-timeout=60s dev.tfplan

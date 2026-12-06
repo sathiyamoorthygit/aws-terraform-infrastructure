@@ -38,3 +38,39 @@ jobs:
 
       - name: Terraform Validate
         run: terraform validate
+
+  terraform-plan:
+    name: Terraform Plan - Dev
+    needs: terraform-validation
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.2"
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: GitHubActionsTerraformPlan
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      - name: Initialize Remote Backend
+        run: terraform init -input=false -backend-config=backends/dev.hcl
+
+      - name: Terraform Plan
+        run: terraform plan -input=false -lock-timeout=60s -var-file=environments/dev.tfvars

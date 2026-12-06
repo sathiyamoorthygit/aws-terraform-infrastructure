@@ -59,18 +59,6 @@ jobs:
         with:
           terraform_version: "1.17.2"
 
-      - name: Debug OIDC Claims
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const token = await core.getIDToken('sts.amazonaws.com');
-            const claims = JSON.parse(
-              Buffer.from(token.split('.')[1], 'base64url').toString()
-            );
-            console.log('Subject:', claims.sub);
-            console.log('Audience:', claims.aud);
-            console.log('Repository:', claims.repository);
-            console.log('Branch:', claims.ref);
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v5
